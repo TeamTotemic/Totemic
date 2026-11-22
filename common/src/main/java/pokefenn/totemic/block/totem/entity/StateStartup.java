@@ -195,7 +195,7 @@ public final class StateStartup extends TotemState implements StartupContext {
             return;
         }
         instance = ceremony.createInstance();
-        musicHandler.load(in.childrenListOrEmpty("Music")); // TODO: since the new serialization format for is incompatible with the one from 1.21.1, test what happens when attempting to deserialize the old format
+        musicHandler.load(in.childrenListOrEmpty("Music"));
         time = in.getIntOr("Time", 0);
     }
 }

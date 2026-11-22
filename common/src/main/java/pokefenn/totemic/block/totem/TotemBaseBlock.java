@@ -83,21 +83,21 @@ public class TotemBaseBlock extends HorizontalDirectionalBlock implements Entity
         .ifPresent(tile -> {
             switch(tile.getTotemState()) {
             case StateTotemEffect state -> {
-                player.sendOverlayMessage(Component.translatable("totemic.isDoingNoCeremony"));
+                player.sendSystemMessage(Component.translatable("totemic.isDoingNoCeremony"));
                 if(Minecraft.getInstance().options.advancedItemTooltips)
-                    player.sendOverlayMessage(Component.translatable("totemic.totemEffectMusic", state.getTotemEffectMusic(), TotemEffectAPI.MAX_TOTEM_EFFECT_MUSIC).withStyle(ChatFormatting.GRAY));
+                    player.sendSystemMessage(Component.translatable("totemic.totemEffectMusic", state.getTotemEffectMusic(), TotemEffectAPI.MAX_TOTEM_EFFECT_MUSIC).withStyle(ChatFormatting.GRAY));
             }
             case StateSelection state -> {
                 String selectors = state.getSelectors().stream()
                         .map(instr -> instr.getDisplayName().getString())
                         .collect(Collectors.joining(", "));
-                player.sendOverlayMessage(Component.translatable("totemic.isDoingSelection", selectors));
+                player.sendSystemMessage(Component.translatable("totemic.isDoingSelection", selectors));
             }
             case StateStartup state -> {
-                player.sendOverlayMessage(Component.translatable("totemic.isDoingStartup", state.getCeremony().getDisplayName()));
+                player.sendSystemMessage(Component.translatable("totemic.isDoingStartup", state.getCeremony().getDisplayName()));
             }
             case StateCeremonyEffect state -> {
-                player.sendOverlayMessage(Component.translatable("totemic.isDoingCeremony", state.getCeremony().getDisplayName()));
+                player.sendSystemMessage(Component.translatable("totemic.isDoingCeremony", state.getCeremony().getDisplayName()));
             }
             }
         });
