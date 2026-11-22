@@ -47,7 +47,7 @@ public final class ModItems {
     public static final PlatformRegistryHelper<Item> REGISTER = Totemic.platform().createRegistryHelper(Registries.ITEM);
 
     public static final ArmorMaterial JINGLE_DRESS_MATERIAL = new ArmorMaterial(
-            15,
+            5,
             new EnumMap<>(Map.of(
                     ArmorType.BOOTS, 1,
                     ArmorType.LEGGINGS, 1,
