@@ -135,6 +135,14 @@ public class BaldEagle extends TamableAnimal implements FlyingAnimal {
             if(isFood(itemstack)) {
                 return super.mobInteract(player, hand);
             }
+            else if(canUseGoldenDandelion(itemstack, this.isBaby(), this.ageLockParticleTimer, this)) { // added: handling of Golden Dandelion
+                setAgeLocked(this, this::isAgeLocked, player, itemstack, _ -> {
+                    this.setAgeLocked(!this.isAgeLocked());
+                    this.setAge(this.getBabyStartAge());
+                    this.ageLockParticleTimer = 40;
+                });
+                return InteractionResult.SUCCESS;
+            }
             else if(!this.isFlying() && !this.level().isClientSide()) {
                 this.setOrderedToSit(!this.isOrderedToSit());
             }
