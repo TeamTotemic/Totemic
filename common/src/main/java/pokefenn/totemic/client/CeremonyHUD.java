@@ -1,8 +1,13 @@
 package pokefenn.totemic.client;
 
+import org.joml.Matrix3x2f;
+
+import com.mojang.blaze3d.pipeline.RenderPipeline;
+
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.render.TextureSetup;
 import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -104,12 +109,11 @@ public enum CeremonyHUD {
         guiGraphics.blit(RenderPipelines.GUI_TEXTURED, CEREMONY_HUD_TEXTURE, 1, 20,   0, 48,  9, 9,  16, 16,  texW, texH); //Clock
 
         //Bars
-        // TODO: Add an alternative to BlitRenderState that supports float values for width and height
-        int musicW = Math.round(state.getTotalMusic() / (float)cer.getMusicNeeded() * barW);
+        float musicW = state.getTotalMusic() / (float)cer.getMusicNeeded() * barW;
         float partialTick = deltaTracker.getGameTimeDeltaPartialTick(true);
-        int timeW = Math.round(Math.min((state.getTime() + partialTick) / cer.getAdjustedMaxStartupTime(Minecraft.getInstance().level.getDifficulty()), 1.0F) * barW);
-        guiGraphics.blit(RenderPipelines.GUI_TEXTURED, CEREMONY_HUD_TEXTURE, 11, 11,  0, 32,  musicW, barH,  musicW, barH,  texW, texH);
-        guiGraphics.blit(RenderPipelines.GUI_TEXTURED, CEREMONY_HUD_TEXTURE, 11, 21,  0, 32,  timeW,  barH,  timeW,  barH,  texW, texH);
+        float timeW = Math.min((state.getTime() + partialTick) / cer.getAdjustedMaxStartupTime(Minecraft.getInstance().level.getDifficulty()), 1.0F) * barW;
+        floatBlit(guiGraphics, RenderPipelines.GUI_TEXTURED, CEREMONY_HUD_TEXTURE, 11, 11,  0, 32,  musicW, barH,  musicW, barH,  texW, texH);
+        floatBlit(guiGraphics, RenderPipelines.GUI_TEXTURED, CEREMONY_HUD_TEXTURE, 11, 21,  0, 32,  timeW,  barH,  timeW,  barH,  texW, texH);
 
         //Ceremony name
         var name = cer.getDisplayName();
@@ -131,13 +135,50 @@ public enum CeremonyHUD {
 
         //Time bar
         float partialTick = deltaTracker.getGameTimeDeltaPartialTick(true);
-        int timeW = Math.round(Mth.clamp(1.0F - (state.getTime() + partialTick) / state.getEffectTime(), 0.0F, 1.0F) * barW);
-        guiGraphics.blit(RenderPipelines.GUI_TEXTURED, CEREMONY_HUD_TEXTURE, 11, 21,  0, 32,  timeW,  barH,  timeW,  barH,  texW, texH);
+        float timeW = Mth.clamp(1.0F - (state.getTime() + partialTick) / state.getEffectTime(), 0.0F, 1.0F) * barW;
+        floatBlit(guiGraphics, RenderPipelines.GUI_TEXTURED, CEREMONY_HUD_TEXTURE, 11, 21,  0, 32,  timeW,  barH,  timeW,  barH,  texW, texH);
 
         //Ceremony name
         var name = cer.getDisplayName();
         var font = Minecraft.getInstance().font;
         int nameX = (HUD_WIDTH - font.width(name)) / 2;
         guiGraphics.text(font, name, nameX, 2, 0xC8000000, false);
+    }
+
+    private void floatBlit(
+            GuiGraphicsExtractor extractor,
+            RenderPipeline renderPipeline,
+            Identifier textureLoc,
+            float x,
+            float y,
+            float u,
+            float v,
+            float width,
+            float height,
+            float srcWidth,
+            float srcHeight,
+            int textureWidth,
+            int textureHeight) {
+        var texture = Minecraft.getInstance().getTextureManager().getTexture(textureLoc);
+        var textureView = texture.getTextureView();
+        var sampler = texture.getSampler();
+        int color = -1;
+        extractor.guiRenderState.addGuiElement(
+                new FloatBlitRenderState(
+                    renderPipeline,
+                    TextureSetup.singleTexture(textureView, sampler),
+                    new Matrix3x2f(extractor.pose()),
+                    x,
+                    y,
+                    x + width,
+                    y + height,
+                    (u + 0.0F) / textureWidth,
+                    (u + srcWidth) / textureWidth,
+                    (v + 0.0F) / textureHeight,
+                    (v + srcHeight) / textureHeight,
+                    color,
+                    extractor.scissorStack.peek()
+                )
+            );
     }
 }
