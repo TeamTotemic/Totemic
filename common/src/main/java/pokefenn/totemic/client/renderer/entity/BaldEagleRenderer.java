@@ -43,17 +43,15 @@ public class BaldEagleRenderer extends MobRenderer<BaldEagle, BaldEagleRenderSta
         float flapSpeed = Mth.lerp(partialTicks, entity.oFlapSpeed, entity.flapSpeed);
         state.flapAngle = (Mth.sin(flap) + 1.0F) * flapSpeed;
         state.pose = BaldEagleModel.getPose(entity);
+        if(state.isBaby)
+            state.scale *= 0.75F;
+        else
+            state.scale *= 1.5F;
     }
 
     @Override
     public void submit(BaldEagleRenderState state, PoseStack poseStack, SubmitNodeCollector submitNodeCollector, CameraRenderState camera) {
         this.model = this.models.getModel(state.isBaby);
-        poseStack.pushPose();
-        if(state.isBaby)
-            poseStack.scale(0.75F, 0.75F, 0.75F);
-        else
-            poseStack.scale(1.5F, 1.5F, 1.5F);
         super.submit(state, poseStack, submitNodeCollector, camera);
-        poseStack.popPose();
     }
 }

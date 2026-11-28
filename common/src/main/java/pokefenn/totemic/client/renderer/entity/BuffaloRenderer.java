@@ -36,11 +36,14 @@ public class BuffaloRenderer extends MobRenderer<Buffalo, LivingEntityRenderStat
     }
 
     @Override
+    public void extractRenderState(Buffalo entity, LivingEntityRenderState state, float partialTicks) {
+        super.extractRenderState(entity, state, partialTicks);
+        state.scale *= 1.5F;
+    }
+
+    @Override
     public void submit(LivingEntityRenderState state, PoseStack poseStack, SubmitNodeCollector submitNodeCollector, CameraRenderState camera) {
         this.model = this.models.getModel(state.isBaby);
-        poseStack.pushPose();
-        poseStack.scale(1.5F, 1.5F, 1.5F);
         super.submit(state, poseStack, submitNodeCollector, camera);
-        poseStack.popPose();
     }
 }
