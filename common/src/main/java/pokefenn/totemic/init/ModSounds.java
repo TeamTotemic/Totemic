@@ -1,6 +1,7 @@
 package pokefenn.totemic.init;
 
 import java.util.function.Supplier;
+import java.util.stream.IntStream;
 
 import net.minecraft.core.registries.Registries;
 import net.minecraft.sounds.SoundEvent;
@@ -18,6 +19,9 @@ public final class ModSounds {
     public static final Supplier<SoundEvent> bald_eagle_ambient = createSound("bald_eagle.ambient");
     public static final Supplier<SoundEvent> bald_eagle_hurt = createSound("bald_eagle.hurt");
     public static final Supplier<SoundEvent> bald_eagle_death = createSound("bald_eagle.death");
+
+    @SuppressWarnings("unchecked")
+    public static final Supplier<SoundEvent>[] silentnight = IntStream.rangeClosed(0, 7).mapToObj(i -> createSound("silentnight" + i)).toArray(Supplier[]::new);
 
     private static Supplier<SoundEvent> createSound(String name) {
         return REGISTER.register(name, () -> SoundEvent.createVariableRangeEvent(Totemic.resloc(name)));
