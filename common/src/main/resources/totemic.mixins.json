@@ -3,7 +3,8 @@
   "package": "pokefenn.totemic.mixin",
   "mixins": [
     "MixinBedBlock",
-    "MixinItemStackComponentizationFix"
+    "MixinItemStackComponentizationFix",
+    "MixinLivingEntity"
   ],
   "injectors": {
     "defaultRequire": 1
