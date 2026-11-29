@@ -88,8 +88,6 @@ public final class TotemicClientNeoMod {
         event.registerModel(Totemic.resloc("dynamic_totem_base"), UnbakedTotemBaseBlockStateModel.CODEC);
     }
 
-    // TODO: Handle opaque cedar leaves
-
     @SubscribeEvent
     public static void registerGuiOverlays(RegisterGuiLayersEvent event) {
         event.registerAbove(VanillaGuiLayers.HOTBAR, Totemic.resloc("ceremony_hud"), CeremonyHUD.INSTANCE::render);
